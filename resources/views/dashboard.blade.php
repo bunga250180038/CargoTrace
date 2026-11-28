@@ -86,13 +86,13 @@
         .news-filter.active { background:#2563EB; border-color:#2563EB; color:#fff; }
         .news-feature { min-width:0; border-radius:13px; overflow:hidden; position:relative; background:#E9EEF4; height:185px; }
         .news-feature .news-feature-image { width:100%; height:185px; object-fit:cover; display:block; }
-        .news-feature-placeholder { height:185px; display:flex; align-items:center; justify-content:center; color:#8996A8; background:#EDF2F7; }
+        .news-feature-placeholder { height:185px; display:flex; align-items:center; justify-content:center; color:#BFDBFE; background:linear-gradient(135deg,#1E3A8A,#0284C7); }
         .news-feature-overlay { position:absolute; inset:25% 0 0; padding:15px; display:flex; flex-direction:column; justify-content:flex-end; color:#fff; background:linear-gradient(180deg,transparent 0%,rgba(8,20,39,.88) 100%); }
         .news-side { display:flex; flex-direction:column; gap:10px; min-width:0; }
         .news-side-item { display:flex; gap:10px; align-items:center; min-height:65px; padding:7px; border:1px solid #E2E8F0; border-radius:13px; background:#fff; transition:.2s; }
         .news-side-item:hover { border-color:#C9D8E8; box-shadow:0 5px 15px rgba(20,40,70,.06); }
         .news-side-image { width:88px; height:58px; flex-shrink:0; object-fit:cover; border-radius:9px; background:#EDF2F7; }
-        .news-side-placeholder { width:88px; height:58px; flex-shrink:0; display:flex; align-items:center; justify-content:center; border-radius:9px; background:#EDF2F7; color:#8996A8; }
+        .news-side-placeholder { width:88px; height:58px; flex-shrink:0; display:flex; align-items:center; justify-content:center; border-radius:9px; background:linear-gradient(135deg,#1E3A8A,#0284C7); color:#BFDBFE; }
         .news-extra { display:none; }
         .news-extra.show { display:grid; }
         @media(max-width:900px) { .news-layout { grid-template-columns:1fr !important; } .news-feature,.news-feature .news-feature-image,.news-feature-placeholder { height:185px; min-height:185px; } }
@@ -515,9 +515,9 @@
                                 @if(!empty($beritaUtama['gambar']))
                                     <img src="{{ $beritaUtama['gambar'] }}" data-proxy-src="{{ route('berita.image', ['src' => rtrim(strtr(base64_encode($beritaUtama['gambar']), '+/', '-_'), '=')]) }}" alt="{{ $beritaUtama['judul'] }}" class="news-feature-image" loading="lazy" referrerpolicy="no-referrer"
                                          onerror="if(this.dataset.proxySrc && this.src !== this.dataset.proxySrc){this.src=this.dataset.proxySrc;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">
-                                    <div class="news-feature-placeholder" style="display:none;"><div class="text-center"><i class="fa-regular fa-image text-2xl mb-2"></i><p class="text-xs">Foto sumber tidak tersedia</p></div></div>
+                                    <div class="news-feature-placeholder" style="display:none;"><div class="text-center"><i class="fa-solid fa-ship text-3xl mb-2"></i><p class="text-xs font-bold">{{ $beritaUtama['sumber'] ?? 'CargoTrace News' }}</p></div></div>
                                 @else
-                                    <div class="news-feature-placeholder"><div class="text-center"><i class="fa-regular fa-image text-2xl mb-2"></i><p class="text-xs">Foto sumber tidak tersedia</p></div></div>
+                                    <div class="news-feature-placeholder"><div class="text-center"><i class="fa-solid fa-ship text-3xl mb-2"></i><p class="text-xs font-bold">{{ $beritaUtama['sumber'] ?? 'CargoTrace News' }}</p></div></div>
                                 @endif
                                 <a href="{{ $beritaUtama['tautan'] }}" target="_blank" rel="noopener noreferrer" class="news-feature-overlay">
                                     <span class="self-start text-[9px] font-extrabold bg-[#2563EB] text-white px-2.5 py-1 rounded-md mb-2">{{ $beritaUtama['sumber'] ?? 'Berita Global' }}</span>
@@ -534,9 +534,9 @@
                                         @if(!empty($berita['gambar']))
                                             <img src="{{ $berita['gambar'] }}" data-proxy-src="{{ route('berita.image', ['src' => rtrim(strtr(base64_encode($berita['gambar']), '+/', '-_'), '=')]) }}" alt="{{ $berita['judul'] }}" class="news-side-image" loading="lazy" referrerpolicy="no-referrer"
                                                  onerror="if(this.dataset.proxySrc && this.src !== this.dataset.proxySrc){this.src=this.dataset.proxySrc;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">
-                                            <span class="news-side-placeholder" style="display:none;"><i class="fa-regular fa-image"></i></span>
+                                            <span class="news-side-placeholder" style="display:none;"><i class="fa-solid fa-ship"></i></span>
                                         @else
-                                            <span class="news-side-placeholder"><i class="fa-regular fa-image"></i></span>
+                                            <span class="news-side-placeholder"><i class="fa-solid fa-ship"></i></span>
                                         @endif
                                     </a>
                                     <a href="{{ $berita['tautan'] }}" target="_blank" rel="noopener noreferrer" class="min-w-0 flex-1">
