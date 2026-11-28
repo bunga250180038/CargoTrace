@@ -308,7 +308,7 @@ class CargoTraceSeeder extends Seeder
         if ($delayedShipment) {
             ShipmentException::firstOrCreate(
                 ['shipment_id' => $delayedShipment->id, 'exception_type' => 'WEATHER_DELAY'],
-                ['severity' => 'MEDIUM', 'status' => 'OPEN', 'description' => 'Contoh exception keterlambatan akibat kondisi cuaca.', 'created_by' => $operator?->id]
+                ['severity' => 'MEDIUM', 'status' => 'OPEN', 'detected_at' => now()->subHours(3), 'description' => 'Contoh exception keterlambatan akibat kondisi cuaca.', 'created_by' => $operator?->id]
             );
         }
     }
