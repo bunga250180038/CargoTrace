@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -24,6 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Arahkan pengguna yang belum login ke halaman login
         $middleware->redirectGuestsTo('/login');
+
+        // Behind hosting HTTPS proxy
+        $middleware->trustProxies(at: '*');
 
         // Middleware khusus Administrator
         $middleware->alias([
