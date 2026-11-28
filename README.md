@@ -2,12 +2,10 @@
 
 CargoTrace is a Laravel web application and REST API that gives logistics companies and their customers a single place to see where shipments are, whether they are late, and what is going wrong.
 
-- **Live demo:** `<ADD LIVE URL HERE>`
-- **Repository:** `<ADD GITHUB URL HERE>`
+- **Live demo:** `Not deployed yet`
+- **Repository:** `https://github.com/bunga250180038/CargoTrace`
 - **Course:** Web Programming 2 – UAS Final Project
-- **Team / group scenario:** `<ADD NAMES, GROUP, ROUTE, DELAY THRESHOLD, KPI>`
-
-![Dashboard screenshot](docs/screenshots/dashboard.png)
+- **Author:** `Bunga 250180038 (individual project). Delay bands: LOW up to 6 h, MEDIUM up to 24 h, HIGH above 24 h (configurable).`
 
 ## 1. Problem and solution
 
@@ -78,7 +76,7 @@ Business rules for status transitions and tracking events live in `TrackingServi
 ## 5. Setup
 
 ```bash
-git clone <ADD GITHUB URL HERE> CargoTrace
+git clone https://github.com/bunga250180038/CargoTrace CargoTrace
 cd CargoTrace
 composer install
 cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
@@ -185,7 +183,6 @@ The suite runs on in-memory SQLite (see `phpunit.xml`), so it does not touch you
 - ETA and delay rules, including a configurable threshold;
 - consistent JSON errors without stack traces.
 
-Test evidence: `<ADD SCREENSHOT OR CI LINK, e.g. docs/screenshots/tests.png>`.
 
 ## 8. Deployment
 
@@ -197,7 +194,7 @@ Test evidence: `<ADD SCREENSHOT OR CI LINK, e.g. docs/screenshots/tests.png>`.
 6. Make `storage/` and `bootstrap/cache/` writable by the web server.
 7. Change all demo passwords.
 
-Deployed at: `<ADD LIVE URL HERE>` (host: `<ADD HOSTING PROVIDER>`).
+Deployed at: `Not deployed yet` (host: `to be decided`).
 
 ## 9. Security notes
 
@@ -219,8 +216,8 @@ Password hashing (bcrypt), Sanctum token auth, server-side role and ownership ch
 - [Chart.js](https://www.chartjs.org) (MIT)
 - [Tailwind CSS](https://tailwindcss.com) (MIT), [Vite](https://vitejs.dev) (MIT)
 - Weather: [Open-Meteo](https://open-meteo.com) (CC BY 4.0); news: [NewsData.io](https://newsdata.io)
-- AI assistance: `<DESCRIBE HOW AI TOOLS WERE USED AND VERIFIED, IF YOUR LECTURER REQUIRES IT>`
+- AI assistance: `Claude (Anthropic) was used to review the REST API against the project brief, fix API issues, write extra automated tests and draft this README. All changes were reviewed, tested and are understood by the author.`
 
 ## 12. License
 
-`<CHOOSE A LICENSE OR STATE "Academic project – all rights reserved">`
+`Academic project - all rights reserved`
