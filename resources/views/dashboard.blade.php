@@ -1287,12 +1287,13 @@ document.addEventListener('DOMContentLoaded', function () {
             { maxZoom: 19, opacity: 0.95, attribution: 'Labels &copy; Esri' }
         );
         const satelliteHybridLayer = L.layerGroup([satelliteLayer, hybridLabels]);
+        document.head.insertAdjacentHTML('beforeend', '<style>.dark-osm-tiles{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9);}</style>');
         const darkNavigationLayer = L.tileLayer(
-            'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-            { maxZoom: 20, attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            { maxZoom: 19, className: 'dark-osm-tiles', attribution: '&copy; OpenStreetMap contributors' }
         );
         const aviationBaseLayer = L.tileLayer(
-            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Gray_Canvas/MapServer/tile/{z}/{y}/{x}',
+            'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
             { maxZoom: 16, attribution: 'Tiles &copy; Esri' }
         );
         const aviationLabels = L.tileLayer(
