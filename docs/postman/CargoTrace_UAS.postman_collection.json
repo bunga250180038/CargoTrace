@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "CargoTrace REST API",
+    "description": "Collection untuk endpoint authentication, shipment, tracking, exception, carrier, dan location CargoTrace.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "shipmentId", "value": "1" },
+    { "key": "exceptionId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Authentication", "item": [
+      { "name": "Register Customer", "request": { "method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"Demo Customer\",\n  \"email\": \"demo.customer@example.test\",\n  \"password\": \"Password123!\",\n  \"password_confirmation\": \"Password123!\"\n}"}, "url": "{{baseUrl}}/register" } },
+      { "name": "Login", "request": { "method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"email\": \"admin@cargotrace.com\",\n  \"password\": \"Admin123!\"\n}"}, "url": "{{baseUrl}}/login", "event": [{"listen":"test","script":{"type":"text/javascript","exec":["if (pm.response.code === 200) { pm.collectionVariables.set(\"token\", pm.response.json().data.token); }"]}}] } },
+      { "name": "Current User", "request": { "method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/user" } },
+      { "name": "Logout", "request": { "method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/logout" } }
+    ]},
+    { "name": "Shipments", "item": [
+      { "name": "List Shipments", "request": { "method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/shipments?per_page=10" } },
+      { "name": "Create Shipment", "request": { "method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"shipment_number\": \"CT-API-1001\",\n  \"customer_id\": 3,\n  \"carrier_id\": 1,\n  \"origin_id\": 1,\n  \"destination_id\": 5,\n  \"cargo_type\": \"Electronics\",\n  \"weight\": 120,\n  \"volume\": 2.5,\n  \"expected_departure\": \"2026-12-01 08:00:00\",\n  \"expected_arrival\": \"2026-12-03 18:00:00\",\n  \"estimated_arrival\": \"2026-12-04 02:00:00\"\n}"}, "url": "{{baseUrl}}/shipments", "event": [{"listen":"test","script":{"type":"text/javascript","exec":["if (pm.response.code === 201) { pm.collectionVariables.set(\"shipmentId\", pm.response.json().data.id); }"]}}] } },
+      { "name": "Shipment Detail", "request": { "method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/shipments/{{shipmentId}}" } },
+      { "name": "Update Shipment", "request": { "method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"estimated_arrival\": \"2026-12-04 06:00:00\"\n}"}, "url": "{{baseUrl}}/shipments/{{shipmentId}}" } },
+      { "name": "Delete Shipment (Admin)", "request": { "method": "DELETE", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/shipments/{{shipmentId}}" } },
+      { "name": "Tracking Timeline", "request": { "method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/shipments/{{shipmentId}}/tracking" } },
+      { "name": "Add Tracking Event", "request": { "method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"status\": \"BOOKED\",\n  \"event_type\": \"BOOKED\",\n  \"event_time\": \"2026-12-02 09:00:00\",\n  \"location_id\": 1,\n  \"latitude\": -6.1040,\n  \"longitude\": 106.8800,\n  \"description\": \"Shipment departed from origin\"\n}"}, "url": "{{baseUrl}}/shipments/{{shipmentId}}/tracking" } },
+      { "name": "ETA Analysis", "request": { "method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/shipments/{{shipmentId}}/eta" } }
+    ]},
+    { "name": "Exceptions", "item": [
+      { "name": "List Shipment Exceptions", "request": { "method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/shipments/{{shipmentId}}/exceptions" } },
+      { "name": "Create Exception", "request": { "method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"exception_type\": \"WEATHER_DELAY\",\n  \"severity\": \"MEDIUM\",\n  \"description\": \"Weather disruption during transit\",\n  \"detected_at\": \"2026-12-02 10:00:00\"\n}"}, "url": "{{baseUrl}}/shipments/{{shipmentId}}/exceptions" } },
+      { "name": "Update Exception", "request": { "method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"status\": \"RESOLVED\"\n}"}, "url": "{{baseUrl}}/exceptions/{{exceptionId}}" } }
+    ]},
+    { "name": "Related Resources", "item": [
+      { "name": "List Carriers", "request": { "method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/carriers" } },
+      { "name": "List Locations", "request": { "method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/locations" } }
+    ]}
+  ]
+}

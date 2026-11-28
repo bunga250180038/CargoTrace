@@ -1,0 +1,18 @@
+PATCH PETA CARGOTRACE - ADMIN & OPERATOR SAJA
+
+File yang diganti:
+resources/views/dashboard.blade.php
+
+Cara memasang:
+1. Backup file dashboard.blade.php yang sekarang.
+2. Ekstrak ZIP ini.
+3. Salin file resources/views/dashboard.blade.php dari ZIP ke folder project:
+   D:\CargoTrace\resources\views\dashboard.blade.php
+4. Jika perlu, jalankan:
+   php artisan view:clear
+
+Catatan:
+- Tema Standard Map, Satellite Map, dan Dark Map hanya ditambahkan untuk Admin/Operator.
+- Animasi kendaraan visual bergerak mengikuti titik rute yang tersedia pada data pengiriman.
+- Peta Customer sengaja dipertahankan pada jalur kode dan tampilan sebelumnya.
+- Animasi bukan GPS live; pergerakan mengikuti koordinat rute yang sudah tersimpan.
