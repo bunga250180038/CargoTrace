@@ -39,3 +39,8 @@ composer.lock.backup
 *.backup-*
 *.sebelum_*
 composer.lock.backup
+
+*backup*
+*sebelum*
+finish_all.php
+tes_antaranews.php
