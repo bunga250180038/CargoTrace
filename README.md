@@ -2,7 +2,7 @@
 
 CargoTrace is a Laravel web application and REST API that gives logistics companies and their customers a single place to see where shipments are, whether they are late, and what is going wrong.
 
-- **Live demo:** `Not deployed yet`
+- **Live demo:** https://cargotrace-7m9q.ethiodeploy.app
 - **Repository:** `https://github.com/bunga250180038/CargoTrace`
 - **Course:** Web Programming 2 – UAS Final Project
 - **Author:** `Bunga 250180038 (individual project). Delay bands: LOW up to 6 h, MEDIUM up to 24 h, HIGH above 24 h (configurable).`
@@ -194,7 +194,7 @@ The suite runs on in-memory SQLite (see `phpunit.xml`), so it does not touch you
 6. Make `storage/` and `bootstrap/cache/` writable by the web server.
 7. Change all demo passwords.
 
-Deployed at: `Not deployed yet` (host: `to be decided`).
+Deployed at: https://cargotrace-7m9q.ethiodeploy.app (host: EthioDeploy, Free plan).
 
 ## 9. Security notes
 
@@ -202,6 +202,9 @@ Password hashing (bcrypt), Sanctum token auth, server-side role and ownership ch
 
 ## 10. Known limitations and future work
 
+- News photos are fetched live from publisher sites or NewsData.io. If the provider is unavailable or blocked, a fallback card is shown instead of the photo.
+- The live demo runs on a free plan: it goes to sleep after about 30 minutes of inactivity, so the first request can take a minute to wake it.
+- The hosting filesystem is ephemeral: files uploaded at runtime are lost on each redeploy. Demo data is re-seeded on every deploy.
 - Business logic for shipments and exceptions still sits partly in the API controller; extracting `ShipmentService` and `ExceptionService` is planned.
 - Weather and news providers can be unavailable; the app shows a fallback message instead of failing, but data may be missing.
 - Email notifications are not implemented (in-app notifications only).
