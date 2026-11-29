@@ -1192,6 +1192,9 @@ class DashboardController extends Controller
             ->whereIn('status', ['OPEN', 'INVESTIGATING'])
             ->count();
 
+        // KPI resmi dihitung oleh KpiService (lihat app/Services/KpiService.php).
+        $kpi = app(\App\Services\KpiService::class)->forUser($user);
+
         // Data grafik status pengiriman.
         $statusPengiriman = (clone $shipmentQuery)
             ->select('status', DB::raw('COUNT(*) as total'))
@@ -1540,6 +1543,7 @@ $pengirimanTerbaru = (clone $shipmentQuery)
             'terkirim',
             'terlambat',
             'pengecualianAktif',
+            'kpi',
             'pengirimanTerbaru',
             'daftarPengecualian',
             'chartStatusLabels',

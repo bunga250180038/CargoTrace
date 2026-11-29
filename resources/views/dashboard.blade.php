@@ -307,6 +307,37 @@
 
             </section>
 
+            <!-- KPI OPERASIONAL -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+
+                <div class="panel p-4 flex items-center gap-3">
+                    <div class="stat-icon bg-[#E8F7F2] text-[#0284C7]"><i class="fa-solid fa-bullseye text-lg"></i></div>
+                    <div>
+                        <p class="text-[10px] text-[#8996A8]">KPI: On-Time Delivery Rate</p>
+                        <h3 class="text-2xl font-extrabold text-[#172554] mt-1">{{ $kpi['on_time_rate'] !== null ? number_format($kpi['on_time_rate'], 1) . '%' : '-' }}</h3>
+                        <p class="text-[10px] text-[#8996A8] mt-1">{{ $kpi['on_time_total'] }} dari {{ $kpi['delivered_total'] }} pengiriman terkirim tiba tepat waktu</p>
+                    </div>
+                </div>
+
+                <div class="panel p-4 flex items-center gap-3">
+                    <div class="stat-icon bg-[#FFF3E8] text-[#E58B35]"><i class="fa-solid fa-hourglass-half text-lg"></i></div>
+                    <div>
+                        <p class="text-[10px] text-[#8996A8]">Rata-rata Durasi Keterlambatan</p>
+                        <h3 class="text-2xl font-extrabold text-[#172554] mt-1">{{ $kpi['avg_delay_hours'] !== null ? number_format($kpi['avg_delay_hours'], 1) . ' jam' : '-' }}</h3>
+                        <p class="text-[10px] text-[#8996A8] mt-1">Dari {{ $kpi['late_total'] }} pengiriman terkirim yang terlambat</p>
+                    </div>
+                </div>
+
+                <div class="panel p-4 flex items-center gap-3">
+                    <div class="stat-icon bg-[#FFF0F0] text-[#D9534F]"><i class="fa-solid fa-screwdriver-wrench text-lg"></i></div>
+                    <div>
+                        <p class="text-[10px] text-[#8996A8]">Waktu Penyelesaian Exception</p>
+                        <h3 class="text-2xl font-extrabold text-[#172554] mt-1">{{ $kpi['avg_resolution_hours'] !== null ? number_format($kpi['avg_resolution_hours'], 1) . ' jam' : '-' }}</h3>
+                        <p class="text-[10px] text-[#8996A8] mt-1">Rata-rata dari {{ $kpi['resolved_total'] }} exception yang selesai</p>
+                    </div>
+                </div>
+
+            </section>
             <!-- PENCARIAN GLOBAL -->
             <section class="panel p-4">
                 <div class="flex items-center gap-3 mb-4">
