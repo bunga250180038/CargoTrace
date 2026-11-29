@@ -47,7 +47,7 @@ This is an individual project. No group scenario was assigned, so the scenario b
 | Exceptions | Types `CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`; severity; status `OPEN / INVESTIGATING / RESOLVED`; detection and resolution timestamps |
 | Map | Leaflet + OpenStreetMap with origin, destination and tracking-point markers and popups |
 | External API | Open-Meteo weather (HTTP Client, timeouts and error handling). Weather is informational only and is **not** presented as a delay prediction. NewsData.io for logistics news |
-| Dashboard | Totals, in-transit / delivered / delayed counts, open exceptions, charts (Chart.js), all from database data |
+| Dashboard | Totals, in-transit / delivered / delayed counts, open exceptions, operational KPIs (on-time delivery rate, average delay duration, exception resolution time), charts (Chart.js), all from database data |
 | Search and filter | Shipment number, status, carrier, origin, destination, date range, delay status, sorting, server-side pagination |
 | Notifications and audit | In-app notifications per user; audit log with actor, action, time and entity |
 
