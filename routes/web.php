@@ -250,25 +250,6 @@ Route::middleware('auth')->group(function () {
         ->name('berita.index');
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | TEMPORARY SYSTEM SETTINGS TEST
-    |--------------------------------------------------------------------------
-    */
-
-    Route::get('/test-system-settings', function () {
-
-        $settings = SystemSetting::first();
-
-        return response()->json([
-            'locale' => app()->getLocale(),
-            'timezone' => config('app.timezone'),
-            'php_timezone' => date_default_timezone_get(),
-            'database_timezone' => $settings?->timezone,
-            'database_language' => $settings?->language,
-        ]);
-
-    })->name('test.system-settings');
 
 
     /*
