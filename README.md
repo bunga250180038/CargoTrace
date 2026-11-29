@@ -19,6 +19,17 @@ CargoTrace is a Laravel web application and REST API that gives logistics compan
 
 ![CI test runs (all green)](docs/screenshots/tests.png)
 
+## Project scenario (individual)
+
+This is an individual project. No group scenario was assigned, so the scenario below was chosen to match the implemented application.
+
+| Item | Value |
+|---|---|
+| Route | Domestic Indonesia (Java and Sumatra): Tanjung Priok, Soekarno-Hatta, Belawan and Kualanamu -> Bandung and Surabaya depots |
+| Delay threshold | 24 hours (`delay_threshold_hours`, configurable in the admin Configuration page). LOW up to 6 h, MEDIUM up to 24 h, HIGH above |
+| Main exception | `WEATHER_DELAY` |
+| KPI | Delivered vs. delayed shipments and active exceptions on the dashboard |
+
 ## 1. Problem and solution
 
 **Problem.** Shipment information is scattered, customers do not know the latest status or journey history, delays and exceptions are not visible in one place, and operators lack a dashboard for prioritising follow-up.
