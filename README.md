@@ -7,6 +7,18 @@ CargoTrace is a Laravel web application and REST API that gives logistics compan
 - **Course:** Web Programming 2 – UAS Final Project
 - **Author:** `Bunga 250180038 (individual project). Delay bands: LOW up to 6 h, MEDIUM up to 24 h, HIGH above 24 h (configurable).`
 
+## Screenshots
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+![Dashboard on live hosting](docs/screenshots/dashboard-hosting.png)
+
+![Shipment detail with ETA and delay analysis](docs/screenshots/shipment-detail.png)
+
+![Route map and tracking timeline](docs/screenshots/shipment-map.png)
+
+![CI test runs (all green)](docs/screenshots/tests.png)
+
 ## 1. Problem and solution
 
 **Problem.** Shipment information is scattered, customers do not know the latest status or journey history, delays and exceptions are not visible in one place, and operators lack a dashboard for prioritising follow-up.
