@@ -9,9 +9,9 @@ CargoTrace is a Laravel web application and REST API that gives logistics compan
 
 ## Screenshots
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard overview](docs/screenshots/dashboard-hosting.png)
 
-![Dashboard on live hosting](docs/screenshots/dashboard-hosting.png)
+![Dashboard charts and tracking map](docs/screenshots/dashboard.png)
 
 ![Shipment detail with ETA and delay analysis](docs/screenshots/shipment-detail.png)
 
