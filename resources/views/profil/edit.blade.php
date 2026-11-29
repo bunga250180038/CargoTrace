@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
 </head>
 <body class="min-h-screen bg-[#F3F6FC] text-slate-800">
+@include('partials.app-sidebar', ['active' => 'profil'])
+
     <main class="max-w-4xl mx-auto px-4 py-8 md:py-12">
         <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-900">
             <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard

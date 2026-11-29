@@ -44,73 +44,7 @@
 <div class="min-h-screen flex">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar w-[280px] min-h-screen flex flex-col text-white shrink-0">
-
-        <div class="px-7 py-8 flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl bg-[#38BDF8] flex items-center justify-center text-[#111827] text-xl">
-                <i class="fa-solid fa-ship"></i>
-            </div>
-            <div>
-                <h1 class="font-extrabold text-xl">CargoTrace</h1>
-                <p class="text-[10px] tracking-widest text-blue-300 mt-1">GLOBAL SHIPMENT PLATFORM</p>
-            </div>
-        </div>
-
-        <div class="mx-6 mb-7 p-4 rounded-2xl bg-white/5 flex items-center gap-3">
-            <div class="w-11 h-11 rounded-full bg-[#38BDF8] text-[#111827] flex items-center justify-center text-lg">
-                <i class="fa-solid fa-user"></i>
-            </div>
-            <div>
-                <p class="font-bold text-sm">{{ auth()->user()->name }}</p>
-                <p class="text-xs text-blue-300">ADMIN</p>
-            </div>
-        </div>
-
-        <nav class="px-6 flex-1">
-
-            <p class="text-[11px] font-bold tracking-widest text-blue-300 mb-4 px-3">MENU UTAMA</p>
-
-            <a href="{{ route('dashboard') }}" class="menu-link mb-2">
-                <i class="fa-solid fa-house w-5"></i> Dashboard
-            </a>
-
-            <a href="{{ route('pengiriman.index') }}" class="menu-link mb-2">
-                <i class="fa-solid fa-box w-5"></i> Pengiriman
-            </a>
-
-            <a href="{{ route('pelacakan.index') }}" class="menu-link mb-2">
-                <i class="fa-solid fa-location-dot w-5"></i> Pelacakan
-            </a>
-
-            <a href="{{ route('pengecualian.index') }}" class="menu-link mb-2">
-                <i class="fa-solid fa-triangle-exclamation w-5"></i> Pengecualian
-            </a>
-
-            <p class="text-[11px] font-bold tracking-widest text-blue-300 mt-9 mb-4 px-3">PENGELOLAAN</p>
-
-            <a href="{{ route('admin.pengguna.index') }}" class="menu-link mb-2">
-                <i class="fa-solid fa-users w-5"></i> Pengguna
-            </a>
-
-            <a href="{{ route('admin.notifikasi.index') }}" class="menu-link mb-2">
-                <i class="fa-solid fa-bell w-5"></i> Notifikasi
-            </a>
-
-            <a href="{{ route('admin.log-aktivitas.index') }}" class="menu-link menu-active mb-2">
-                <i class="fa-solid fa-clock-rotate-left w-5"></i> Log Aktivitas
-            </a>
-
-        </nav>
-
-        <div class="px-6 pb-7">
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="menu-link w-full text-left">
-                    <i class="fa-solid fa-right-from-bracket w-5"></i> Keluar
-                </button>
-            </form>
-        </div>
-    </aside>
+    @include('partials.app-sidebar', ['active' => 'log'])
 
 
     <!-- MAIN CONTENT -->

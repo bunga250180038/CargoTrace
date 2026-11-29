@@ -12,6 +12,8 @@
 </head>
 
 <body class="bg-[#F3F6FC] text-slate-800">
+@include('partials.app-sidebar', ['active' => 'pelacakan'])
+
 
 <div class="min-h-screen">
 

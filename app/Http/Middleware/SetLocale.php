@@ -16,9 +16,8 @@ class SetLocale
         $settings = \Illuminate\Support\Facades\Schema::hasTable('system_settings')
             ? SystemSetting::query()->first()
             : null;
-        $defaultLocale = $settings?->language ?? 'id';
-        $locale = session('locale', $defaultLocale);
-        if (!in_array($locale, ['id', 'en'], true)) $locale = 'en';
+        // Bahasa aplikasi dikunci ke Indonesia.
+        $locale = 'id';
         App::setLocale($locale);
 
         $timezone = $settings?->timezone ?? 'Asia/Jakarta';

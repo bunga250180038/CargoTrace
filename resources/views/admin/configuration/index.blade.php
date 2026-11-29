@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configuration Management | CargoTrace</title>
+    <title>Manajemen Konfigurasi | CargoTrace</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -495,78 +495,7 @@
 
 <body>
 
-<aside class="sidebar">
-
-    <div class="brand">
-        <div class="brand-icon">
-            <i class="fa-solid fa-truck-fast"></i>
-        </div>
-        <div>
-            <div class="brand-name">CargoTrace</div>
-            <div class="brand-subtitle">GLOBAL SHIPMENT VISIBILITY</div>
-        </div>
-    </div>
-
-    <div class="menu-label">MENU UTAMA</div>
-
-    <nav class="menu">
-        <a href="{{ route('dashboard') }}">
-            <i class="fa-solid fa-chart-pie"></i> Dashboard
-        </a>
-
-        <a href="{{ route('admin.pengguna.index') }}">
-            <i class="fa-solid fa-users"></i> User Management
-        </a>
-
-        <a href="{{ route('admin.carrier.index') }}">
-            <i class="fa-solid fa-truck"></i> Carrier Management
-        </a>
-
-        <a href="{{ route('admin.location.index') }}">
-            <i class="fa-solid fa-location-dot"></i> Location Management
-        </a>
-
-        <a href="{{ route('pengiriman.index') }}">
-            <i class="fa-solid fa-box"></i> Shipment Management
-        </a>
-
-        <a href="{{ route('pelacakan.index') }}">
-            <i class="fa-solid fa-route"></i> Tracking & Timeline
-        </a>
-
-        <a href="{{ route('pengecualian.index') }}">
-            <i class="fa-solid fa-triangle-exclamation"></i> Exception Management
-        </a>
-
-        <a href="{{ route('admin.configuration.index') }}" class="active">
-            <i class="fa-solid fa-gear"></i> Configuration
-        </a>
-
-        <a href="{{ route('admin.log-aktivitas.index') }}">
-            <i class="fa-solid fa-clock-rotate-left"></i> Audit Logs
-        </a>
-
-        <a href="{{ route('admin.notifikasi.index') }}">
-            <i class="fa-solid fa-bell"></i> Notifications
-        </a>
-    </nav>
-
-    <div class="sidebar-bottom menu">
-        <a href="{{ route('dashboard') }}">
-            <i class="fa-solid fa-user"></i> My Profile
-        </a>
-
-        <a href="{{ route('logout') }}"
-           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-            <i class="fa-solid fa-right-from-bracket"></i> Logout
-        </a>
-
-        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
-            @csrf
-        </form>
-    </div>
-
-</aside>
+@include('partials.app-sidebar', ['active' => 'konfigurasi'])
 
 
 <main class="main">
@@ -574,9 +503,9 @@
     <header class="topbar">
         <div>
             <div class="breadcrumb">
-                Administrator / <strong>Configuration Management</strong>
+                Administrator / <strong>Manajemen Konfigurasi</strong>
             </div>
-            <h1 class="page-title">Configuration Management</h1>
+            <h1 class="page-title">Manajemen Konfigurasi</h1>
         </div>
 
         <div class="admin">

@@ -10,6 +10,8 @@
 </head>
 
 <body class="bg-[#F3F6FC] min-h-screen text-slate-800">
+@include('partials.app-sidebar', ['active' => 'pengecualian'])
+
 
 <header class="bg-[#111827] text-white px-6 py-5 shadow-lg">
     <div class="max-w-5xl mx-auto flex items-center justify-between">
@@ -19,7 +21,7 @@
             </div>
             <div>
                 <h1 class="text-xl font-bold">CargoTrace</h1>
-                <p class="text-xs text-blue-200">Shipment Management</p>
+                <p class="text-xs text-blue-200">Manajemen Pengiriman</p>
             </div>
         </div>
         <a href="{{ route('pengecualian.index') }}" class="text-sm text-slate-300 hover:text-white">

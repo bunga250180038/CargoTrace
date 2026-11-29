@@ -10,6 +10,8 @@
 </head>
 
 <body class="bg-[#F3F6FC] min-h-screen text-slate-800">
+@include('partials.app-sidebar', ['active' => 'cuaca'])
+
 
 <header class="bg-gradient-to-r from-[#111827] via-[#172554] to-[#1E3A8A] text-white px-6 py-5 shadow-lg">
     <div class="max-w-7xl mx-auto flex justify-between items-center">

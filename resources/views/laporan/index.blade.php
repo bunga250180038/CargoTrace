@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
 </head>
 <body class="min-h-screen bg-[#0B1220] text-slate-100">
+@include('partials.app-sidebar', ['active' => 'laporan'])
+
 <main class="mx-auto max-w-7xl px-4 py-7 md:px-7 md:py-10">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <a href="{{ route('dashboard') }}" class="text-sm font-semibold text-sky-300 hover:text-white"><i class="fa-solid fa-arrow-left mr-2"></i>Kembali ke Dashboard</a>

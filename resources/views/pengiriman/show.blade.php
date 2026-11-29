@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
 </head>
 <body class="min-h-screen bg-[#F3F6FC] text-slate-800">
+@include('partials.app-sidebar', ['active' => 'pengiriman'])
+
 <div class="max-w-7xl mx-auto px-5 pt-5">
     <div class="rounded-xl border border-sky-100 bg-sky-50 px-5 py-4">
         <p class="text-xs font-semibold uppercase tracking-wide text-sky-700">Harga Pengiriman</p>
@@ -73,7 +75,7 @@
     </section>
 
     <section class="mt-5 rounded-2xl bg-white p-6 shadow-sm">
-        <h2 class="mb-5 text-lg font-bold">Tracking Timeline</h2>
+        <h2 class="mb-5 text-lg font-bold">Riwayat Pelacakan</h2>
         @forelse($pengiriman->trackingEvents->sortBy('event_time') as $event)
             <div class="relative border-l-2 border-sky-200 pb-6 pl-5 last:pb-0">
                 <span class="absolute -left-[7px] top-1 h-3 w-3 rounded-full bg-[#0284C7]"></span>

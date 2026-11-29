@@ -118,5 +118,12 @@
     "No News Available":  "Belum ada berita yang dapat ditampilkan.",
     "Save Language":  "Simpan Bahasa",
     "Choose Language":  "Pilih Bahasa",
-    "Language Settings":  "Pengaturan Bahasa"
+    "Language Settings":  "Pengaturan Bahasa",
+    "Latest tracking updates from database": "Pembaruan pelacakan terbaru dari database",
+    "Global shipment monitoring center CargoTrace": "Pusat pemantauan pengiriman global CargoTrace",
+    "Recent CargoTrace shipments": "Pengiriman CargoTrace terbaru",
+    "No shipment data available.": "Belum ada data pengiriman.",
+    "QUICK SEARCH:": "PENCARIAN CEPAT:",
+    "No news available.": "Belum ada berita.",
+    "News Keyword": "Kata Kunci Berita"
 }

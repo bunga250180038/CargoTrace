@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Location Management | CargoTrace</title>
+    <title>Manajemen Lokasi | CargoTrace</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
     <style>
@@ -86,37 +86,13 @@
 
 <body>
 
-<aside class="sidebar">
-    <div class="brand">CARGO<span>TRACE</span></div>
-    <div class="brand-sub">SHIPMENT VISIBILITY SYSTEM</div>
-
-    <div class="nav-label">MENU UTAMA</div>
-    <a href="{{ route('dashboard') }}" class="nav-link"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
-    <a href="{{ route('admin.pengguna.index') }}" class="nav-link"><i class="fas fa-users"></i><span>User Management</span></a>
-    <a href="{{ route('admin.carrier.index') }}" class="nav-link"><i class="fas fa-truck-fast"></i><span>Carrier Management</span></a>
-    <a href="{{ route('admin.location.index') }}" class="nav-link active"><i class="fas fa-map-marker-alt"></i><span>Location Management</span></a>
-    <a href="{{ route('pengiriman.index') }}" class="nav-link"><i class="fas fa-box"></i><span>Shipment Management</span></a>
-    <a href="{{ route('pelacakan.index') }}" class="nav-link"><i class="fas fa-route"></i><span>Tracking & Timeline</span></a>
-    <a href="{{ route('pengecualian.index') }}" class="nav-link"><i class="fas fa-triangle-exclamation"></i><span>Exception Management</span></a>
-
-    <div class="nav-label">SISTEM</div>
-    <a href="#" class="nav-link"><i class="fas fa-sliders"></i><span>Configuration</span></a>
-    <a href="{{ route('admin.log-aktivitas.index') }}" class="nav-link"><i class="fas fa-clock-rotate-left"></i><span>Audit Logs</span></a>
-    <a href="{{ route('admin.notifikasi.index') }}" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a>
-
-    <div class="nav-label">AKUN</div>
-    <a href="#" class="nav-link"><i class="fas fa-user-circle"></i><span>My Profile</span></a>
-    <a href="{{ route('logout') }}" class="nav-link" onclick="event.preventDefault();document.getElementById('logout-form').submit();">
-        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
-    </a>
-    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none">@csrf</form>
-</aside>
+@include('partials.app-sidebar', ['active' => 'lokasi'])
 
 <main class="main">
 
     <header class="topbar">
         <div>
-            <h1>Location Management</h1>
+            <h1>Manajemen Lokasi</h1>
             <p>Kelola lokasi asal, tujuan, gudang, pelabuhan, dan titik distribusi CargoTrace</p>
         </div>
         <div class="admin">

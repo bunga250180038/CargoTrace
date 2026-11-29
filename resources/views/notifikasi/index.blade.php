@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
 </head>
 <body class="min-h-screen bg-[#F3F6FC] text-slate-800">
+@include('partials.app-sidebar', ['active' => 'notifikasi'])
+
 <main class="mx-auto max-w-4xl p-5 md:p-8">
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>

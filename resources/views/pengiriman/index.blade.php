@@ -10,6 +10,8 @@
 </head>
 
 <body class="bg-[#F3F6FC] min-h-screen">
+@include('partials.app-sidebar', ['active' => 'pengiriman'])
+
 
 <div class="max-w-7xl mx-auto p-6 md:p-10">
 
