@@ -78,7 +78,7 @@
             .filters input{width:100%}
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}?v={{ filemtime(public_path('css/cargotrace-theme.css')) }}">
 </head>
 <body>
 

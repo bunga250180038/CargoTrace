@@ -5,7 +5,7 @@
     <title>Profil Saya | CargoTrace</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}?v={{ filemtime(public_path('css/cargotrace-theme.css')) }}">
 </head>
 <body class="min-h-screen bg-[#080B20] text-slate-100">
     <main class="max-w-4xl mx-auto px-4 py-8 md:py-12">

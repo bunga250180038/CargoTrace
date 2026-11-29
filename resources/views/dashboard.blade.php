@@ -141,7 +141,7 @@
         }
         .language-submit:hover { background:#1E3A8A; }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}?v={{ filemtime(public_path('css/cargotrace-theme.css')) }}">
 </head>
 
 <body class="{{ strtoupper((string) auth()->user()->role) === 'CUSTOMER' ? 'customer-map-theme' : '' }}">

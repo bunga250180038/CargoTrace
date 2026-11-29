@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>#shipment-map{height:360px;border-radius:16px;z-index:1}</style>
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}?v={{ filemtime(public_path('css/cargotrace-theme.css')) }}">
 </head>
 <body class="min-h-screen bg-[#F3F6FC] text-slate-800">
 @include('partials.app-sidebar', ['active' => 'pengiriman'])

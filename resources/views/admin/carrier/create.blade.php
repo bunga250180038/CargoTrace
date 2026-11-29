@@ -43,7 +43,7 @@
         .alert{background:#fff0ef;color:#c94e49;padding:13px;border-radius:8px;margin-bottom:18px;font-size:12px}
         @media(max-width:700px){.sidebar{width:65px;padding:20px 8px}.brand{font-size:0}.brand:after{content:"CT";font-size:19px}.sub,.nav-label,.nav-link span{display:none}.nav-link{justify-content:center}.main{margin-left:65px;padding:20px}.form-grid{grid-template-columns:1fr}.field.full,.divider{grid-column:1}.topbar{align-items:flex-start;gap:12px;flex-direction:column}}
     </style>
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}?v={{ filemtime(public_path('css/cargotrace-theme.css')) }}">
 </head>
 <body>
 @include('partials.app-sidebar', ['active' => 'carrier'])

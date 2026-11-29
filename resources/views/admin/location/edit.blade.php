@@ -73,7 +73,7 @@
             .topbar{align-items:flex-start;gap:12px;flex-direction:column}
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}?v={{ filemtime(public_path('css/cargotrace-theme.css')) }}">
 </head>
 
 <body>
