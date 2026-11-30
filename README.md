@@ -96,6 +96,12 @@ Browser / API client
 
 Business rules for status transitions and tracking events live in `TrackingService`; ETA and delay rules live in `EtaService`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/ERD.md](docs/ERD.md) and [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
 
+### Entity relationship diagram
+
+![CargoTrace ERD](docs/erd.png)
+
+The full diagram with every column is in [docs/ERD.md](docs/ERD.md).
+
 ## 5. Setup
 
 ```bash
