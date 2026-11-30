@@ -5,7 +5,7 @@ CargoTrace is a Laravel web application and REST API that gives logistics compan
 - **Live demo:** https://cargotrace-7m9q.ethiodeploy.app
 - **Repository:** `https://github.com/bunga250180038/CargoTrace`
 - **Course:** Web Programming 2 – UAS Final Project
-- **Author:** `Bunga 250180038 (individual project). Delay bands: LOW up to 6 h, MEDIUM up to 24 h, HIGH above 24 h (configurable).`
+- **Author:** Bunga, NIM 250180038 (individual project)
 
 ## Screenshots
 
@@ -204,7 +204,11 @@ The suite runs on in-memory SQLite (see `phpunit.xml`), so it does not touch you
 - tracking events: chronological order, invalid status transitions, no events after `DELIVERED`, future timestamps, partial coordinates;
 - exceptions: creation, validation, resolve / reopen;
 - ETA and delay rules, including a configurable threshold;
-- consistent JSON errors without stack traces.
+- consistent JSON errors without stack traces;
+- shared sidebar across admin pages (`SidebarConsistencyTest`);
+- operational KPIs (`DashboardKpiTest`, `KpiService`).
+
+Latest result: 31 tests, 142 assertions, all passing locally and in GitHub Actions.
 
 
 ## 8. Deployment
@@ -242,8 +246,8 @@ Password hashing (bcrypt), Sanctum token auth, server-side role and ownership ch
 - [Chart.js](https://www.chartjs.org) (MIT)
 - [Tailwind CSS](https://tailwindcss.com) (MIT), [Vite](https://vitejs.dev) (MIT)
 - Weather: [Open-Meteo](https://open-meteo.com) (CC BY 4.0); news: [NewsData.io](https://newsdata.io)
-- AI assistance: `Claude (Anthropic) was used to review the REST API against the project brief, fix API issues, write extra automated tests and draft this README. All changes were reviewed, tested and are understood by the author.`
+- AI assistance: Claude (Anthropic) was used to review the project against the brief, fix the REST API, write extra automated tests, set up CI and deployment, unify the sidebar and UI language, add the KPI feature, and draft this README. All changes were reviewed, tested and are understood by the author.
 
 ## 12. License
 
-`Academic project - all rights reserved`
+Academic project - all rights reserved.
