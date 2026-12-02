@@ -45,7 +45,7 @@ This is an individual project. No group scenario was assigned, so the scenario b
 | Tracking | Append-only tracking events (status, time, location, latitude/longitude, description, creator). Event time must not go backwards and must not be in the future |
 | ETA and delay | Compares `estimated_arrival` with `expected_arrival`, returns delay hours, severity, the threshold used and the reason |
 | Exceptions | Types `CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`; severity; status `OPEN / INVESTIGATING / RESOLVED`; detection and resolution timestamps |
-| Map | Leaflet + OpenStreetMap with origin, destination and tracking-point markers and popups |
+| Map | Leaflet (OpenStreetMap + Esri satellite) on the dashboard and on the tracking page ("Peta Keberadaan Paket"). The vehicle icon follows the carrier transport mode (truck = land, plane = air, ship = sea, train = rail); multimodal carriers choose per leg (>= 700 km = air). The full route (origin, tracking points, destination) is drawn leg by leg, with markers and popups |
 | External API | Open-Meteo weather (HTTP Client, timeouts and error handling). Weather is informational only and is **not** presented as a delay prediction. NewsData.io for logistics news |
 | Dashboard | Totals, in-transit / delivered / delayed counts, open exceptions, operational KPIs (on-time delivery rate, average delay duration, exception resolution time), charts (Chart.js), all from database data |
 | Search and filter | Shipment number, status, carrier, origin, destination, date range, delay status, sorting, server-side pagination |
