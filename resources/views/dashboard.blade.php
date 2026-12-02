@@ -1509,6 +1509,24 @@ document.addEventListener('fullscreenchange', function() {
             return curve;
         }
 
+        // Menentukan moda dari teks layanan kurir.
+        function resolveMode(text) {
+            const t = String(text || '').toLowerCase();
+            if (/multi/.test(t)) return 'MULTI';
+            if (/air|plane|flight|udara|pesawat/.test(t)) return 'AIR';
+            if (/sea|ship|maritime|laut|kapal/.test(t)) return 'SEA';
+            if (/rail|train|kereta/.test(t)) return 'RAIL';
+            return 'LAND';
+        }
+
+        // Jarak antar dua titik [lat, lng] dalam km (haversine).
+        function distanceKm(a, b) {
+            const rad = Math.PI / 180;
+            const dLat = (b[0] - a[0]) * rad, dLng = (b[1] - a[1]) * rad;
+            const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLng / 2) ** 2;
+            return 6371 * 2 * Math.asin(Math.sqrt(h));
+        }
+
         // Rute setiap pengiriman
         shipments.forEach(function(shipment) {
 
@@ -1565,71 +1583,75 @@ document.addEventListener('fullscreenchange', function() {
 
             // Rute Customer memakai garis violet bercahaya; role lain tetap biru.
             if (routePoints.length > 1) {
-                if (isCustomerMap) {
-                    L.polyline(routePoints, {
-                        color: '#D946EF', weight: 9, opacity: 0.28,
-                        lineCap: 'round', lineJoin: 'round', className: 'customer-neon-route-glow'
-                    }).addTo(map);
-                    L.polyline(routePoints, {
-                        color: '#E879F9', weight: 3.5, opacity: 0.98,
-                        lineCap: 'round', lineJoin: 'round', dashArray: '7 8'
-                    }).addTo(map);
-                } else {
-                    const isMaritimeRoute = /sea|ship|maritime|laut|kapal/i.test(String(shipment.transport_mode ?? shipment.shipping_method ?? shipment.service_type ?? ''));
-                    const isAirRoute = /air|plane|flight|udara|pesawat/i.test(String(shipment.transport_mode ?? shipment.shipping_method ?? shipment.service_type ?? ''));
-                    const routeColor = isMaritimeRoute ? '#06B6D4' : (isAirRoute ? '#A78BFA' : '#2563EB');
-                    if (isAirRoute) {
-                        // Jalur langit melengkung dan berlapis agar koridor udara terlihat jelas.
-                        const skyLane = buildSkyLane(routePoints);
-                        L.polyline(skyLane, {
-                            color: '#A78BFA', weight: 11, opacity: 0.20,
-                            lineCap: 'round', lineJoin: 'round'
-                        }).addTo(map);
-                        L.polyline(skyLane, {
-                            color: '#C4B5FD', weight: 3.5, opacity: 1,
-                            dashArray: '10 8', lineCap: 'round', lineJoin: 'round'
-                        }).addTo(map);
+                // Moda diambil dari jenis layanan kurir (AIR/SEA/LAND/RAIL/MULTIMODAL).
+                const modeText = String(shipment.carrier?.service_type ?? shipment.transport_mode ?? shipment.shipping_method ?? shipment.service_type ?? '');
+                const baseMode = resolveMode(modeText);
+
+                // Setiap ruas rute punya moda sendiri; MULTIMODAL: jarak jauh = pesawat, dekat = darat.
+                const legModes = [];
+                for (let i = 0; i < routePoints.length - 1; i++) {
+                    legModes.push(baseMode === 'MULTI'
+                        ? (distanceKm(routePoints[i], routePoints[i + 1]) >= 700 ? 'AIR' : 'LAND')
+                        : baseMode);
+                }
+
+                legModes.forEach(function(mode, i) {
+                    const seg = [routePoints[i], routePoints[i + 1]];
+                    if (mode === 'AIR') {
+                        const lane = buildSkyLane(seg);
+                        L.polyline(lane, { color: '#A78BFA', weight: 11, opacity: 0.20, lineCap: 'round', lineJoin: 'round' }).addTo(map);
+                        L.polyline(lane, { color: '#C4B5FD', weight: 3.5, opacity: 1, dashArray: '10 8', lineCap: 'round', lineJoin: 'round' }).addTo(map);
                     } else {
-                        L.polyline(routePoints, {
-                            color: routeColor, weight: 7, opacity: 0.18, lineCap: 'round'
-                        }).addTo(map);
-                        L.polyline(routePoints, {
-                            color: routeColor, weight: 3.5, opacity: 0.95,
-                            dashArray: isMaritimeRoute ? '3 8' : '9 7', lineCap: 'round'
+                        const color = mode === 'SEA' ? '#06B6D4'
+                            : (mode === 'RAIL' ? '#F59E0B' : (isCustomerMap ? '#E879F9' : '#2563EB'));
+                        L.polyline(seg, { color: color, weight: 8, opacity: 0.20, lineCap: 'round' }).addTo(map);
+                        L.polyline(seg, {
+                            color: color, weight: 3.5, opacity: 0.95, lineCap: 'round',
+                            dashArray: mode === 'SEA' ? '3 8' : (mode === 'RAIL' ? '2 6' : '9 7')
                         }).addTo(map);
                     }
+                });
 
-                    // Posisi kendaraan mengikuti tracking terakhir yang memiliki koordinat valid.
-                    const vehicleEmoji = isMaritimeRoute ? '🚢' : (isAirRoute ? '✈️' : '🚚');
-                    const trackingWithCoordinates = (shipment.tracking_events ?? [])
-                        .filter(event => validCoordinates(
-                            event.latitude ?? event.location?.latitude,
-                            event.longitude ?? event.location?.longitude
-                        ))
-                        .sort((a, b) =>
-                            new Date(b.event_time) - new Date(a.event_time)
-                        );
+                // Posisi kendaraan = tracking terakhir yang punya koordinat valid.
+                const latestTracking = (shipment.tracking_events ?? [])
+                    .filter(event => validCoordinates(
+                        event.latitude ?? event.location?.latitude,
+                        event.longitude ?? event.location?.longitude
+                    ))
+                    .sort((a, b) => new Date(b.event_time) - new Date(a.event_time))[0];
+                const vehiclePosition = latestTracking
+                    ? [
+                        Number(latestTracking.latitude ?? latestTracking.location.latitude),
+                        Number(latestTracking.longitude ?? latestTracking.location.longitude)
+                    ]
+                    : routePoints[0];
 
-                    const latestTracking = trackingWithCoordinates[0];
-                    const vehiclePosition = latestTracking
-                        ? [
-                            Number(latestTracking.latitude ?? latestTracking.location.latitude),
-                            Number(latestTracking.longitude ?? latestTracking.location.longitude)
-                        ]
-                        : routePoints[0];
-                    const vehicleIcon = L.divIcon({
-                        className: 'ct-static-vehicle',
-                        html: '<span style="display:block;font-size:' + (isAirRoute ? '27px' : '23px') + ';line-height:30px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.75));">' + vehicleEmoji + '</span>',
-                        iconSize: [34, 34], iconAnchor: [17, 17]
-                    });
-                    L.marker(vehiclePosition, {
-                        icon: vehicleIcon, zIndexOffset: 1200, interactive: true
-                    }).addTo(map).bindPopup(createPopup(isAirRoute ? 'PESAWAT • JALUR LANGIT' : 'KENDARAAN PENGIRIMAN', [
-                        'Pengiriman: ' + shipmentNumber,
-                        'Moda: ' + (isMaritimeRoute ? 'Laut' : (isAirRoute ? 'Udara' : 'Darat')),
-                        isAirRoute ? 'Koridor udara ditampilkan sebagai jalur melengkung' : 'Ikon kendaraan tetap di rute'
-                    ]));
-                }
+                // Moda ruas tempat kendaraan berada (titik rute terdekat).
+                let nearest = 0, best = Infinity;
+                routePoints.forEach(function(p, i) {
+                    const d = distanceKm(p, vehiclePosition);
+                    if (d < best) { best = d; nearest = i; }
+                });
+                const vehicleMode = legModes[Math.min(nearest, legModes.length - 1)];
+                const modeInfo = {
+                    AIR:  { emoji: '✈️', label: 'Udara',  title: 'PESAWAT • JALUR UDARA', note: 'Koridor udara ditampilkan sebagai jalur melengkung' },
+                    SEA:  { emoji: '🚢', label: 'Laut',   title: 'KAPAL • JALUR LAUT',    note: 'Jalur laut ditampilkan sebagai garis putus-putus' },
+                    RAIL: { emoji: '🚆', label: 'Kereta', title: 'KERETA • JALUR REL',    note: 'Jalur rel ditampilkan sebagai garis titik' },
+                    LAND: { emoji: '🚚', label: 'Darat',  title: 'TRUK • JALUR DARAT',    note: 'Ikon kendaraan tetap di rute' }
+                }[vehicleMode];
+
+                const vehicleIcon = L.divIcon({
+                    className: 'ct-static-vehicle',
+                    html: '<span style="display:block;font-size:' + (vehicleMode === 'AIR' ? '27px' : '23px') + ';line-height:30px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.75));">' + modeInfo.emoji + '</span>',
+                    iconSize: [34, 34], iconAnchor: [17, 17]
+                });
+                L.marker(vehiclePosition, {
+                    icon: vehicleIcon, zIndexOffset: 1200, interactive: true
+                }).addTo(map).bindPopup(createPopup(modeInfo.title, [
+                    'Pengiriman: ' + shipmentNumber,
+                    'Moda: ' + modeInfo.label + (baseMode === 'MULTI' ? ' (Multimoda)' : ''),
+                    modeInfo.note
+                ]));
             }
         });
 
