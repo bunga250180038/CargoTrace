@@ -9,6 +9,7 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/cargotrace-theme.css') }}?v={{ filemtime(public_path('css/cargotrace-theme.css')) }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 
 <body class="bg-[#F3F6FC] text-slate-800">
@@ -436,6 +437,46 @@
             </div>
 
 
+            <!-- PETA POSISI PAKET -->
+            @php
+                $petaTitik = function ($lat, $lng, $nama, $jenis, $waktu = null, $status = null) {
+                    if (!is_numeric($lat) || !is_numeric($lng)) return null;
+                    return ['lat' => (float) $lat, 'lng' => (float) $lng, 'name' => $nama, 'type' => $jenis, 'time' => $waktu, 'status' => $status];
+                };
+                $petaData = ['points' => [], 'mode' => $pengiriman->carrier->service_type ?? '', 'number' => $pengiriman->shipment_number];
+                if ($pengiriman->origin) {
+                    $petaData['points'][] = $petaTitik($pengiriman->origin->latitude, $pengiriman->origin->longitude, $pengiriman->origin->name, 'origin');
+                }
+                foreach ($pengiriman->trackingEvents->sortBy('event_time') as $ev) {
+                    $petaData['points'][] = $petaTitik(
+                        $ev->latitude ?? $ev->location?->latitude,
+                        $ev->longitude ?? $ev->location?->longitude,
+                        $ev->location?->name ?? 'Lokasi tracking', 'event',
+                        optional($ev->event_time)->format('d M Y H:i'), $ev->status
+                    );
+                }
+                if ($pengiriman->destination) {
+                    $petaData['points'][] = $petaTitik($pengiriman->destination->latitude, $pengiriman->destination->longitude, $pengiriman->destination->name, 'destination');
+                }
+                $petaData['points'] = array_values(array_filter($petaData['points']));
+            @endphp
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
+                <div class="mb-4">
+                    <h3 class="text-lg font-bold text-slate-900">
+                        <i class="fa-solid fa-map-location-dot text-sky-600 mr-2"></i>
+                        Peta Keberadaan Paket
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Ikon kendaraan menunjukkan posisi terakhir paket. Garis menunjukkan rute dari asal ke tujuan.
+                    </p>
+                </div>
+                @if(count($petaData['points']) > 0)
+                    <div id="peta-pelacakan" style="height:420px;border-radius:16px;overflow:hidden;"></div>
+                @else
+                    <div class="text-sm text-slate-500">Koordinat lokasi belum tersedia untuk pengiriman ini.</div>
+                @endif
+            </div>
+
             <!-- RIWAYAT PERJALANAN -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
 
@@ -517,6 +558,78 @@
     </main>
 
 </div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+    const el = document.getElementById('peta-pelacakan');
+    if (!el || typeof L === 'undefined') return;
+    const data = @json($petaData ?? ['points' => []]);
+    const pts = data.points;
+    if (!pts.length) return;
+
+    const map = L.map(el, { scrollWheelZoom: false });
+    const road = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' });
+    road.addTo(map);
+    L.control.layers({ 'Jalan': road, 'Satelit': sat }).addTo(map);
+
+    const xy = pts.map(p => [p.lat, p.lng]);
+    const km = (a, b) => {
+        const r = Math.PI / 180, dLa = (b[0]-a[0])*r, dLo = (b[1]-a[1])*r;
+        const h = Math.sin(dLa/2)**2 + Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2;
+        return 6371 * 2 * Math.asin(Math.sqrt(h));
+    };
+    const t = String(data.mode || '').toLowerCase();
+    const base = /multi/.test(t) ? 'MULTI' : /air|udara|pesawat/.test(t) ? 'AIR' : /sea|laut|kapal|ship/.test(t) ? 'SEA' : /rail|kereta|train/.test(t) ? 'RAIL' : 'LAND';
+    const info = {
+        AIR:  { e: '✈️', l: 'Udara',  c: '#A78BFA', d: '10 8' },
+        SEA:  { e: '🚢', l: 'Laut',   c: '#06B6D4', d: '3 8' },
+        RAIL: { e: '🚆', l: 'Kereta', c: '#F59E0B', d: '2 6' },
+        LAND: { e: '🚚', l: 'Darat',  c: '#2563EB', d: '9 7' }
+    };
+    const legs = [];
+    for (let i = 0; i < xy.length - 1; i++) {
+        legs.push(base === 'MULTI' ? (km(xy[i], xy[i+1]) >= 700 ? 'AIR' : 'LAND') : base);
+    }
+    const curve = (a, b) => {
+        const arch = Math.min(Math.max(Math.hypot(b[0]-a[0], b[1]-a[1]) * 0.16, 0.2), 7.5);
+        const c = [(a[0]+b[0])/2 + arch, (a[1]+b[1])/2], out = [];
+        for (let i = 0; i <= 36; i++) {
+            const s = i/36, m = 1 - s;
+            out.push([m*m*a[0] + 2*m*s*c[0] + s*s*b[0], m*m*a[1] + 2*m*s*c[1] + s*s*b[1]]);
+        }
+        return out;
+    };
+    legs.forEach((m, i) => {
+        const seg = m === 'AIR' ? curve(xy[i], xy[i+1]) : [xy[i], xy[i+1]];
+        L.polyline(seg, { color: info[m].c, weight: 9, opacity: .2 }).addTo(map);
+        L.polyline(seg, { color: info[m].c, weight: 3.5, dashArray: info[m].d }).addTo(map);
+    });
+
+    const label = { origin: 'ASAL', destination: 'TUJUAN', event: 'TRACKING' };
+    pts.forEach(p => {
+        L.circleMarker([p.lat, p.lng], {
+            radius: p.type === 'event' ? 6 : 8, weight: 2, color: '#fff',
+            fillColor: p.type === 'destination' ? '#16A34A' : (p.type === 'origin' ? '#0EA5E9' : '#F59E0B'), fillOpacity: 1
+        }).addTo(map).bindPopup('<b>' + label[p.type] + '</b><br>' + p.name + (p.time ? '<br>' + p.time : '') + (p.status ? '<br>' + p.status : ''));
+    });
+
+    // Posisi paket = titik tracking terakhir; jika belum ada, titik asal.
+    let idx = 0;
+    pts.forEach((p, i) => { if (p.type === 'event') idx = i; });
+    const m = info[legs[Math.min(idx, legs.length - 1)] || base] || info.LAND;
+    const icon = L.divIcon({
+        className: '',
+        html: '<span style="display:block;font-size:30px;line-height:36px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.7));">' + m.e + '</span>',
+        iconSize: [36, 36], iconAnchor: [18, 18]
+    });
+    L.marker(xy[idx], { icon: icon, zIndexOffset: 1000 }).addTo(map)
+        .bindPopup('<b>Posisi paket saat ini</b><br>' + data.number + '<br>Moda: ' + m.l + '<br>' + pts[idx].name).openPopup();
+
+    map.fitBounds(xy, { padding: [40, 40], maxZoom: 9 });
+})();
+</script>
 
 </body>
 </html>
